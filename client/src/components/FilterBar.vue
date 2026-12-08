@@ -102,18 +102,17 @@ export default {
 
 <style scoped>
 .filters-bar {
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 0.75rem 0;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  /* Same horizontal gutter as .main-content so edges align */
+  padding: var(--space-3) var(--gutter);
   position: sticky;
-  top: 70px;
+  /* 0 on desktop; equals the slim top bar height on mobile */
+  top: var(--topbar-height, 0px);
   z-index: 90;
 }
 
 .filters-container {
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 0 2rem;
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -124,6 +123,7 @@ export default {
   align-items: center;
   gap: 1rem;
   flex: 1;
+  flex-wrap: wrap;
 }
 
 .filter-group {
@@ -142,7 +142,7 @@ export default {
 .filter-select {
   padding: 0.4rem 0.75rem;
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font-size: 0.813rem;
   color: #0f172a;
   background: white;
@@ -158,8 +158,8 @@ export default {
 
 .filter-select:focus {
   outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
 .reset-filters-btn {

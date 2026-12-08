@@ -1,7 +1,11 @@
 <template>
-  <div class="profile-menu">
+  <div class="profile-menu" :class="{ compact }">
     <button
       class="profile-button"
+      :aria-label="currentUser.name"
+      :title="currentUser.name"
+      aria-haspopup="true"
+      :aria-expanded="isDropdownOpen"
       @click="toggleDropdown"
       @blur="handleBlur"
     >
@@ -78,6 +82,12 @@ import { ref, computed } from 'vue'
 import { useAuth } from '../composables/useAuth'
 import { useI18n } from '../composables/useI18n'
 
+// compact: avatar-only trigger for the collapsed sidebar rail; the dropdown then
+// opens to the right of the rail so the narrow column cannot clip it.
+defineProps({
+  compact: { type: Boolean, default: false }
+})
+
 const { currentUser, logout, getInitials } = useAuth()
 const { t } = useI18n()
 
@@ -123,6 +133,7 @@ const handleLogout = () => {
 .profile-button {
   display: flex;
   align-items: center;
+  width: 100%;
   gap: 0.625rem;
   padding: 0.5rem 0.875rem;
   background: white;
@@ -153,6 +164,12 @@ const handleLogout = () => {
 }
 
 .profile-name {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 0.875rem;
   font-weight: 500;
   color: #0f172a;
@@ -169,15 +186,33 @@ const handleLogout = () => {
 
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
+  /* Opens upward from the sidebar footer, anchored to its left edge */
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  max-width: calc(100vw - 2rem);
   min-width: 280px;
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-raised);
   z-index: 1000;
   overflow: hidden;
+}
+
+.compact .profile-button {
+  justify-content: center;
+  padding: 0.375rem;
+}
+
+.compact .profile-name,
+.compact .chevron {
+  display: none;
+}
+
+/* Clear the 72px rail (footer padding + gap), bottom-aligned with the trigger */
+.compact .dropdown-menu {
+  bottom: 0;
+  left: calc(100% + var(--space-3) + var(--space-2));
 }
 
 .dropdown-header {
