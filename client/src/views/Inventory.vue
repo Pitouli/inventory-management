@@ -225,19 +225,6 @@ export default {
 </script>
 
 <style scoped>
-.page-header {
-  margin-bottom: 1.5rem;
-}
-
-.page-header h2 {
-  margin-bottom: 0.25rem;
-}
-
-.page-header p {
-  color: #64748b;
-  font-size: 0.875rem;
-}
-
 .card-header {
   display: flex;
   justify-content: space-between;
@@ -245,13 +232,6 @@ export default {
   gap: 1.5rem;
   padding: 1.25rem 1.5rem;
   border-bottom: 1px solid #e2e8f0;
-}
-
-.card-title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #0f172a;
-  margin: 0;
 }
 
 .search-box {
@@ -317,15 +297,16 @@ export default {
   height: 18px;
 }
 
-.loading,
-.error {
-  padding: 2rem;
-  text-align: center;
-  color: #64748b;
-}
+/* Let the fixed-width search box shrink on narrow screens instead of overflowing the page */
+@media (max-width: 768px) {
+  .card-header {
+    flex-wrap: wrap;
+  }
 
-.error {
-  color: #ef4444;
+  .search-box {
+    min-width: 0;
+    width: 100%;
+  }
 }
 
 .clickable-row {
